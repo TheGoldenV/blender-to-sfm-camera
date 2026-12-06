@@ -1,5 +1,7 @@
 # Blender → Source Filmmaker camera bridge
 
+![Blender track → CSV → DMX → SFM render](media/pipeline.svg)
+
 Drive a **Source Filmmaker** camera with a camera **tracked from real footage in Blender**, so SFM scenes line up with phone or camera video. No SFM plugins, no hand-keyed cameras: export the solved camera from Blender, convert it, import it onto an SFM camera, render, composite.
 
 <!-- Before/after GIFs: add them to media/ (see media/README.md), then delete this comment line and the closing one below.

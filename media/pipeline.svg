@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14161c"/><stop offset="1" stop-color="#1d2230"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5a623"/><stop offset="1" stop-color="#4fc3f7"/>
+    </linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a93a6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="400" rx="18" fill="url(#bg)"/>
+
+  <text x="60" y="70" font-size="34" font-weight="700" fill="#f2f4f8">Blender <tspan fill="#8a93a6">→</tspan> Source Filmmaker</text>
+  <text x="60" y="104" font-size="18" fill="#a7afc0">Real footage, tracked camera, native SFM camera animation. No plugins.</text>
+
+  <!-- dotted camera path across the top right -->
+  <path d="M760,92 C850,40 950,120 1040,70 S1130,60 1150,80" fill="none" stroke="url(#path)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <g transform="translate(1140,64) rotate(18)">
+    <rect x="-14" y="-9" width="22" height="18" rx="3" fill="#4fc3f7"/><path d="M8,-6 L18,-11 L18,11 L8,6 z" fill="#4fc3f7"/>
+  </g>
+
+  <!-- stage 1: footage + solve -->
+  <g transform="translate(60,160)">
+    <rect width="230" height="170" rx="14" fill="#232836" stroke="#f5a623" stroke-width="2"/>
+    <rect x="70" y="18" width="90" height="70" rx="6" fill="#2e3446"/>
+    <g stroke="#f5a623" stroke-width="2" fill="none">
+      <path d="M85,70 L105,50 L120,62 L145,36"/>
+      <circle cx="85" cy="70" r="3" fill="#f5a623"/><circle cx="105" cy="50" r="3" fill="#f5a623"/>
+      <circle cx="120" cy="62" r="3" fill="#f5a623"/><circle cx="145" cy="36" r="3" fill="#f5a623"/>
+    </g>
+    <text x="115" y="120" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f4f8">Track in Blender</text>
+    <text x="115" y="146" text-anchor="middle" font-size="14" fill="#a7afc0">camera solve, metres</text>
+  </g>
+
+  <!-- stage 2: CSV -->
+  <g transform="translate(345,160)">
+    <rect width="230" height="170" rx="14" fill="#232836" stroke="#c8a0f0" stroke-width="2"/>
+    <g font-family="Consolas, Menlo, monospace" font-size="12" fill="#c8a0f0">
+      <text x="40" y="36">frame, x, y, z, q…</text>
+      <text x="40" y="54" fill="#8a93a6">1, 0.00, 0.00, 1.60</text>
+      <text x="40" y="72" fill="#8a93a6">2, 0.00, 0.03, 1.60</text>
+      <text x="40" y="90" fill="#8a93a6">3, 0.00, 0.07, 1.60</text>
+    </g>
+    <text x="115" y="120" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f4f8">Export CSV</text>
+    <text x="115" y="146" text-anchor="middle" font-size="14" fill="#a7afc0">pose + lens per frame</text>
+  </g>
+
+  <!-- stage 3: DMX -->
+  <g transform="translate(630,160)">
+    <rect width="230" height="170" rx="14" fill="#232836" stroke="#7ed6a0" stroke-width="2"/>
+    <g font-size="13" fill="#7ed6a0" text-anchor="middle">
+      <text x="115" y="34">axes · inches · 4:3 FOV</text>
+    </g>
+    <g fill="none" stroke="#7ed6a0" stroke-width="2">
+      <path d="M80,82 L80,48 M80,82 L112,82 M80,82 L60,96"/>
+    </g>
+    <g font-size="11" fill="#7ed6a0"><text x="76" y="44">Z</text><text x="116" y="86">X</text><text x="48" y="104">Y</text></g>
+    <rect x="135" y="50" width="52" height="40" rx="5" fill="#2e3446" stroke="#7ed6a0"/>
+    <text x="161" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#7ed6a0">.dmx</text>
+    <text x="115" y="120" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f4f8">Convert</text>
+    <text x="115" y="146" text-anchor="middle" font-size="14" fill="#a7afc0">gen_sfm_anim.py</text>
+  </g>
+
+  <!-- stage 4: SFM render -->
+  <g transform="translate(915,160)">
+    <rect width="230" height="170" rx="14" fill="#232836" stroke="#4fc3f7" stroke-width="2"/>
+    <rect x="55" y="18" width="120" height="70" rx="6" fill="#2e3446"/>
+    <path d="M55,70 L90,46 L115,62 L140,40 L175,66 L175,82 Q175,88 169,88 L61,88 Q55,88 55,82 z" fill="#3b4a66"/>
+    <circle cx="150" cy="32" r="7" fill="#f5d76e"/>
+    <text x="115" y="120" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f4f8">Render in SFM</text>
+    <text x="115" y="146" text-anchor="middle" font-size="14" fill="#a7afc0">Import Animation, composite</text>
+  </g>
+
+  <g stroke="#8a93a6" stroke-width="2.5" marker-end="url(#ah)">
+    <line x1="296" y1="245" x2="338" y2="245"/>
+    <line x1="581" y1="245" x2="623" y2="245"/>
+    <line x1="866" y1="245" x2="908" y2="245"/>
+  </g>
+
+  <text x="60" y="372" font-size="14" fill="#6c7487">Render matches the solve within 0.1–0.4° of rotation on a handheld walking shot</text>
+</svg>
