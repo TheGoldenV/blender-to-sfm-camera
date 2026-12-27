@@ -97,12 +97,25 @@ python3 tools/verify_render.py renders/my_shot/ Camera_sfm.csv --start 1024 -512
 
 For pairs of frames it recovers the camera's rotation and travel direction from the rendered images and compares them with the keys. On a 5 s handheld walking shot the render matched the solve within 0.1–0.4°.
 
+## Live helpers inside SFM
+`sfm/claude_sfm_tools.py` runs inside SFM (Python 2.7) on top of a bridge that executes Python in SFM. The bridge itself is not in this repository yet. It:
+
+- adds models and cameras and removes them, with no clicks;
+- reads the Work Camera's position;
+- applies a model's preset animations, or poses a model from one frame;
+- keys a tracked camera path (`sfmcam/camera_keys.py` makes the JSON);
+- exports the movie through SFM's own dialog.
+
+SFM's right-click menus stay out of reach: opening them from a script crashed SFM.
+
 ## Repository layout
 
 ```
 blender/export_camera_csv.py   run inside Blender: camera → CSV
 sfmcam/gen_sfm_anim.py         CSV → SFM animation file (Import Animation)   ← main tool
 sfmcam/gen_sfm_cam.py          conversion core (build_keys, sfm_fov); can also write keys into a binary session
+sfmcam/camera_keys.py          CSV → JSON keys for the live import_camera()
+sfm/claude_sfm_tools.py        helpers that run inside SFM through a bridge
 sfmcam/dmxbin.py               binary DMX reader (python3 sfmcam/dmxbin.py file.dmx prints the element tree)
 sfmcam/dmxbin_write.py         binary DMX writer
 tools/bsp_floor.py             floor height under a point in a Source .bsp
@@ -116,9 +129,9 @@ tests/                         python3 -m unittest discover tests
 
 ## Limitations and roadmap
 - One FOV key per shot (no zooms yet).
-- *Import Animation* and *Export Movie* are manual clicks in SFM; no scripted API for them has been found.
+- The file route still ends with a manual *Import Animation* click. The live helpers key the camera and export the movie without it, but need a bridge.
 - `gen_sfm_cam.py`'s session-writer mode is less tested than the animation-file route.
-- Planned: a live bridge that keys SFM cameras directly from outside SFM, and the reverse direction (SFM models composited into real footage with matched lighting).
+- Planned: publishing the bridge the live helpers use, and the reverse direction (SFM models composited into real footage with matched lighting).
 
 ## Prior art
 `advancedfx`'s BVH importer brings camera motion (without FOV) into SFM, mostly for game-demo cameras. I haven't found another public pipeline that takes a camera solved from real footage into a native SFM camera animation.

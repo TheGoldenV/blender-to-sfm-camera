@@ -1,4 +1,5 @@
 """Run with:  python3 -m unittest discover tests"""
+import json
 import math
 import os
 import subprocess
@@ -147,6 +148,20 @@ class AnimFile(unittest.TestCase):
         self.assertIn('"5.0000"', text)                 # shot t=0 is log time 5.0
         self.assertIn('"7.9667"', text)                 # frame 89 at 30 fps
         self.assertNotIn("0b1a3c2e-0000-4000-8000-000000000001", text)  # ids renewed
+
+class CameraKeys(unittest.TestCase):
+    def test_json_has_one_key_per_frame_and_sfm_fov(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "keys.json")
+            subprocess.run([sys.executable, os.path.join(ROOT, "sfmcam", "camera_keys.py"), EXAMPLE, out,
+                            "--start", "0", "0", "64", "--yaw", "90"], check=True, capture_output=True)
+            with open(out) as f:
+                data = json.load(f)
+        self.assertEqual(len(data["keys"]), 90)
+        self.assertEqual(data["keys"][0][1], [0.0, 0.0, 64.0])
+        self.assertAlmostEqual(data["keys"][-1][0], 89 / 30.0)
+        hfov = math.degrees(2 * math.atan(18 / 35))
+        self.assertLess(data["fov"], hfov)  # wider than 4:3, so SFM needs a smaller value
 
 
 if __name__ == "__main__":
