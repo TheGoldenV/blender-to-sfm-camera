@@ -6,3 +6,10 @@ __pycache__/
 renders/
 *.mp4
 .venv/
+
+# SFM bridge runtime files (token.txt is the bridge's secret)
+token.txt
+bridge_requests.log*
+bridge_config.json
+*.pyc
+.venv/
