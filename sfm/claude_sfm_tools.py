@@ -1,6 +1,5 @@
 # SFM helpers for a Python bridge running inside Source Filmmaker (Python 2.7).
-# Needs a bridge module available as `bridge` (key, pose, save and screenshot commands).
-# The bridge is not part of this repository. Load inside SFM with:
+# Needs bridge/sfm_claude_bridge.py running (it provides `bridge`). Load inside SFM with:
 #   execfile(r'C:\path\to\claude_sfm_tools.py')
 # Keys are edited, so run edits inside an undo scope (the bridge's default).
 #
